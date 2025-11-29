@@ -38,6 +38,7 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<JwtAuthResponse> createToken(@RequestBody JwtAuthRequest request) {
         this.authenticate(request.getUserName(),request.getPassword());
+
         UserDetails userDetails = this.userDetailsService.loadUserByUsername(request.getUserName());
         String token = this.jwtTokenHelper.generateToken(userDetails);
 

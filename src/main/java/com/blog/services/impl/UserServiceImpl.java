@@ -62,9 +62,10 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new ResourceNotFoundException("User Not Found With "+ userId));
         if(userDto.getName() != null) user.setName(userDto.getName());
         if(userDto.getEmail() != null) user.setEmail(userDto.getEmail());
-        if(userDto.getPassword() != null)
-            user.setPassword(passwordEncoder.encode(userDto.getPassword()));
+//        if(userDto.getPassword() != null)
+//            user.setPassword(passwordEncoder.encode(userDto.getPassword()));
         if(userDto.getAbout() != null) user.setAbout(userDto.getAbout());
+        if(userDto.getMobile_Number() != null) user.setMobile_Number(userDto.getMobile_Number());
         User updatedUser = this.userRepository.save(user);
         return this.userToDTO(updatedUser);
     }
@@ -72,7 +73,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDto getUserById(Integer userId) {
         User user = this.userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("User Not Found With "+ userId));
+                .orElseThrow(() -> new ResourceNotFoundException("User Not Found With ______"+ userId));
         return this.userToDTO(user);
     }
 

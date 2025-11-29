@@ -26,6 +26,7 @@ public class User implements UserDetails {
     @JsonIgnore
     private String password;
     private String about;
+    private String mobile_Number;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL,fetch = FetchType.LAZY)
     private List<Post> posts = new ArrayList<>();
